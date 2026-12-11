@@ -1,0 +1,72 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  sources.yaml: where papers come from, and how long they stay
+# ─────────────────────────────────────────────────────────────────────────────
+
+# How many days a paper stays on the site after it first shows up.
+window_days: 30          # the general feed
+pi_window_days: 180      # papers by someone in people.yaml
+
+# Claude scoring runs through your Claude Code login (`claude -p`).
+# No API key is needed, and the calls count against your Claude plan.
+scoring:
+  model: claude-haiku-5-5  # fast and light. claude-sonnet-5-5 or claude-opus-5-5 judge better but cost more of your plan.
+  max_per_build: 400       # most new papers scored in a single run. A backlog clears over a few days.
+  must_read: 7             # papers scoring this or higher go in the "Must read" tab
+
+# ── Preprints ────────────────────────────────────────────────────────────────
+# Use the subject names from biorxiv.org / medrxiv.org (lowercase is fine).
+# Preprints are only kept if they match one of your topics or watched people,
+# so broad categories are fine here.
+biorxiv_categories:
+  - cell biology
+  - genetics
+  - genomics
+  - molecular biology
+  - bioinformatics
+  # - immunology
+  # - microbiology
+  # - neuroscience
+  # - cancer biology
+  # - synthetic biology
+  # - systems biology
+medrxiv_categories: []
+  # - infectious diseases
+  # - genetic and genomic medicine
+
+# ── PubMed searches ──────────────────────────────────────────────────────────
+# Run every build. Useful for journals without a working RSS feed.
+# Standard PubMed search syntax.
+pubmed_queries: []
+  # - '"J Virol"[ta]'
+  # - 'CRISPR[tiab] AND screen[tiab]'
+
+# ── Journals ─────────────────────────────────────────────────────────────────
+# Every research paper from these feeds is kept, and Claude's score sorts them.
+# Add `keep_all: false` to keep only the papers that match a topic or person:
+#   - {name: Cell Reports, url: "https://www.cell.com/cell-reports/inpress.rss", keep_all: false}
+#
+# Finding a journal's feed: Nature journals are  https://www.nature.com/<code>.rss
+#                           Cell Press journals  https://www.cell.com/<journal>/inpress.rss
+journals:
+  - {name: Nature, url: "https://www.nature.com/nature.rss"}
+  - {name: Science, url: "https://www.science.org/action/showFeed?type=etoc&feed=rss&jc=science"}
+  - {name: Cell, url: "https://www.cell.com/cell/inpress.rss"}
+  - {name: Nature Methods, url: "https://www.nature.com/nmeth.rss"}
+  - {name: Nature Genetics, url: "https://www.nature.com/ng.rss"}
+  - {name: Nature Biotechnology, url: "https://www.nature.com/nbt.rss"}
+  - {name: Molecular Cell, url: "https://www.cell.com/molecular-cell/inpress.rss"}
+  - {name: eLife, url: "https://elifesciences.org/rss/recent.xml"}
+  # More you can uncomment:
+  # - {name: Nature Communications, url: "https://www.nature.com/ncomms.rss", keep_all: false}
+  # - {name: Nature Immunology, url: "https://www.nature.com/ni.rss"}
+  # - {name: Nature Microbiology, url: "https://www.nature.com/nmicrobiol.rss"}
+  # - {name: Nature Medicine, url: "https://www.nature.com/nm.rss"}
+  # - {name: Nature Neuroscience, url: "https://www.nature.com/neuro.rss"}
+  # - {name: Immunity, url: "https://www.cell.com/immunity/inpress.rss"}
+  # - {name: Neuron, url: "https://www.cell.com/neuron/inpress.rss"}
+  # - {name: Cell Genomics, url: "https://www.cell.com/cell-genomics/inpress.rss"}
+  # - {name: Cell Host & Microbe, url: "https://www.cell.com/cell-host-microbe/inpress.rss"}
+  # - {name: Science Immunology, url: "https://www.science.org/action/showFeed?type=etoc&feed=rss&jc=sciimmunol"}
+  # - {name: Science Translational Medicine, url: "https://www.science.org/action/showFeed?type=etoc&feed=rss&jc=stm"}
+  # - {name: PLOS Biology, url: "https://journals.plos.org/plosbiology/feed/atom"}
+  # - {name: PLOS Pathogens, url: "https://journals.plos.org/plospathogens/feed/atom"}

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Template: bin/setup.sh fills in the __PLACEHOLDERS__ and installs it to ~/Library/LaunchAgents. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.paperfeed.serve</string>
+  <!-- Bound to 127.0.0.1 so the site is reachable only from this Mac, not the network. -->
+  <key>ProgramArguments</key>
+  <array>
+    <string>__REPO__/.venv/bin/python</string>
+    <string>-m</string><string>http.server</string>
+    <string>--bind</string><string>127.0.0.1</string>
+    <string>--directory</string><string>__REPO__/site</string>
+    <string>__PORT__</string>
+  </array>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>StandardOutPath</key><string>/dev/null</string>
+  <key>StandardErrorPath</key><string>__HOME__/Library/Logs/paperfeed-serve.log</string>
+  <key>ProcessType</key><string>Background</string>
+</dict>
+</plist>

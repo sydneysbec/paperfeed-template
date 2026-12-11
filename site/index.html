@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>paperfeed</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='13' font-size='14'>📄</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="bar">
+      <h1 class="brand">paper<span>feed</span></h1>
+      <input id="q" type="search" placeholder="Search titles, abstracts, authors, journals…" autocomplete="off" spellcheck="false">
+      <select id="sort" title="Sort order">
+        <option value="best">Best first</option>
+        <option value="new">Newest first</option>
+      </select>
+    </div>
+    <nav id="tabs"></nav>
+  </div>
+</header>
+<main class="wrap">
+  <div id="banner"></div>
+  <div id="status"></div>
+  <div id="list"></div>
+</main>
+<footer class="wrap" id="foot"></footer>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  topics.yaml: your tabs
+# ─────────────────────────────────────────────────────────────────────────────
+#
+# Each topic becomes a tab on the site. A paper lands in a tab when its title
+# or abstract contains any of the topic's keywords.
+#
+#   • Case doesn't matter, and keywords match whole words only.
+#   • Regular expressions work:  screens?        matches "screen" and "screens"
+#                                virus(es)?      matches "virus" and "viruses"
+#                                autoimmun\w*    matches "autoimmune", "autoimmunity", …
+#   • Add an `also:` list to require two things at once. The paper then needs
+#     one keyword AND one `also` term (see "CRISPR screens in immune cells").
+#   • `pi_search:` is optional. It's only used by bin/suggest_pis.py to find
+#     leading labs in this area (plain-English searches, not regexes).
+#
+# These starter topics are examples. Replace them with your own. Save the file,
+# and the next build re-sorts every paper it already has.
+
+topics:
+  - name: Genome editing
+    keywords:
+      - CRISPR
+      - Cas9
+      - Cas12\w*
+      - base edit(ing|ors?)
+      - prime edit(ing|ors?)
+      - genome editing
+      - gene editing
+    pi_search:
+      - CRISPR genome editing
+      - base editing
+      - prime editing
+
+  - name: Single-cell & spatial
+    keywords:
+      - single-cell
+      - scRNA-seq
+      - snRNA-seq
+      - spatial transcriptomics?
+      - spatial omics
+      - cell atlas(es)?
+    pi_search:
+      - single-cell RNA sequencing
+      - spatial transcriptomics
+
+  - name: CRISPR screens in immune cells
+    # Needs a screen term AND an immune-cell term
+    keywords:
+      - CRISPR screens?
+      - genome-wide screens?
+      - pooled screens?
+      - Perturb-seq
+      - CROP-seq
+    also:
+      - T cells?
+      - B cells?
+      - macrophages?
+      - NK cells?
+      - dendritic cells?
+    pi_search:
+      - CRISPR screen T cells
+      - CRISPR screen immune cells

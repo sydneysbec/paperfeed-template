@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Template: bin/setup.sh fills in the __PLACEHOLDERS__ and installs it to ~/Library/LaunchAgents. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.paperfeed.update</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>__REPO__/bin/update.sh</string>
+  </array>
+  <!-- Once a day. If the Mac is asleep then, macOS runs it on the next wake. -->
+  <key>StartCalendarInterval</key>
+  <dict><key>Hour</key><integer>__HOUR__</integer><key>Minute</key><integer>__MINUTE__</integer></dict>
+  <key>StandardOutPath</key><string>__HOME__/Library/Logs/paperfeed.log</string>
+  <key>StandardErrorPath</key><string>__HOME__/Library/Logs/paperfeed.log</string>
+  <key>WorkingDirectory</key><string>__REPO__</string>
+  <key>ProcessType</key><string>Background</string>
+  <key>LowPriorityIO</key><true/>
+</dict>
+</plist>

@@ -1,0 +1,23 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  people.yaml: labs to watch
+# ─────────────────────────────────────────────────────────────────────────────
+#
+# Papers by these people get a badge, a "Watched PIs" tab, a big ranking boost,
+# and stay on the site for `pi_window_days` (180) instead of 30.
+#
+#   name:    full name as it appears on papers. It's matched against author lists
+#            carefully, so common surnames won't flood you with false hits.
+#   pubmed:  optional. The build also pulls this person's recent papers straight
+#            from PubMed, so you see them even if none of your feeds carried them.
+#            Format: "Lastname AB[au]"
+#
+# Don't know where to start? `bin/suggest_pis.py` drafts a list from citation data
+# for your topics. See the README.
+#
+# Example:
+#   people:
+#     - name: Jennifer A. Doudna
+#       pubmed: Doudna JA[au]
+#     - name: Aviv Regev
+
+people: []
